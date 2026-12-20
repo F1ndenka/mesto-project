@@ -1,0 +1,17 @@
+.profile__info {
+  display: grid;
+  grid-template-columns: minmax(0, auto) auto;
+  gap: 8px 18px;
+  align-items: center;
+  margin-right: auto;
+  min-width: 0;
+}
+
+@media (max-width: 680px) {
+  .profile__info {
+    margin: 0;
+    max-width: 100%;
+    padding-left: 28px;
+    gap: 8px 10px;
+  }
+}

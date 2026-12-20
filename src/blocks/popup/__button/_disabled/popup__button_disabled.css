@@ -1,0 +1,6 @@
+.popup__button_disabled {
+  border: 1px solid;
+  background: white;
+  color: black;
+  opacity: .3;
+}

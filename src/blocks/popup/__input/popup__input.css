@@ -1,0 +1,6 @@
+.popup__input {
+  width: 100%;
+  padding: 2px 0 8px;
+  border: none;
+  border-bottom: 1px solid #ccc;
+}

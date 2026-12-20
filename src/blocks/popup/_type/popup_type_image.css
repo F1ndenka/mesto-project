@@ -1,0 +1,10 @@
+.popup_type_image::backdrop {
+  background: rgb(0 0 0 / 90%);
+}
+
+.popup_type_image {
+  width: fit-content;
+  padding: 0;
+  color: white;
+  background: transparent;
+}

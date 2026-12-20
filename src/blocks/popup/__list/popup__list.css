@@ -1,0 +1,29 @@
+.popup__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 17px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-height: clamp(120px, 100dvh - 380px, 300px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.popup__list:empty {
+  display: none;
+}
+
+@media (max-width: 568px) {
+  .popup__list {
+    font-size: 10px;
+    line-height: 12px;
+  }
+}
+
+@media (max-width: 568px) {
+  .popup__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 180px;
+  }
+}

@@ -1,0 +1,11 @@
+.popup_is-animated[open] {
+  animation: appear .2s ease-out;
+}
+
+@keyframes appear { from { opacity: 0; transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .popup_is-animated[open] {
+    animation: none;
+  }
+}

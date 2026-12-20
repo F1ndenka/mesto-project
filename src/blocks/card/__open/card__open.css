@@ -1,0 +1,9 @@
+.card__open {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.card__open:hover {
+  opacity: .92;
+}

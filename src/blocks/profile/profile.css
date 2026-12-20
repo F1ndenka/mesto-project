@@ -1,0 +1,23 @@
+@import url('./__avatar/profile__avatar.css');
+@import url('./__image/profile__image.css');
+@import url('./__edit-button/profile__edit-button.css');
+@import url('./__info/profile__info.css');
+@import url('./__title/profile__title.css');
+@import url('./__description/profile__description.css');
+@import url('./__add-button/profile__add-button.css');
+
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 40px 0 50px;
+  gap: 30px;
+}
+
+@media (max-width: 680px) {
+  .profile {
+    flex-direction: column;
+    margin: 42px 0 36px;
+    gap: 26px;
+  }
+}

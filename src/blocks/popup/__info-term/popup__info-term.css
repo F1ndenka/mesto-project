@@ -1,0 +1,6 @@
+.popup__info-term {
+  background: #ccc;
+  border-radius: 2px;
+  padding: 1px 2px;
+  flex-shrink: 0;
+}

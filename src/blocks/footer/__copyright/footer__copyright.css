@@ -1,0 +1,9 @@
+.footer__copyright {
+  color: #888;
+}
+
+@media (max-width: 680px) {
+  .footer__copyright {
+    font-size: 14px;
+  }
+}

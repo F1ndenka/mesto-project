@@ -1,0 +1,7 @@
+.card__control-button {
+  pointer-events: auto;
+  color: white;
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 1px 3px #0009);
+}

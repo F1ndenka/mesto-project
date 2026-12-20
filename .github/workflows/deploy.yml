@@ -1,0 +1,37 @@
+name: Deploy Mesto
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: vars.ENABLE_PAGES_DEPLOY == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: |
+          test -n "$VITE_GROUP_ID"
+          test -n "$VITE_MESTO_TOKEN"
+          npm run build
+        env:
+          VITE_GROUP_ID: ${{ secrets.VITE_GROUP_ID }}
+          VITE_MESTO_TOKEN: ${{ secrets.VITE_MESTO_TOKEN }}
+      - run: test -n "$TARGET" && test "$TARGET" != "$GITHUB_REPOSITORY" && test -n "$PAGES_TOKEN"
+        env:
+          TARGET: ${{ secrets.PUBLIC_PAGES_REPO }}
+          PAGES_TOKEN: ${{ secrets.PUBLIC_PAGES_TOKEN }}
+      - uses: peaceiris/actions-gh-pages@v3
+        with:
+          personal_token: ${{ secrets.PUBLIC_PAGES_TOKEN }}
+          external_repository: ${{ secrets.PUBLIC_PAGES_REPO }}
+          publish_branch: ${{ secrets.PUBLIC_PAGES_BRANCH || 'gh-pages' }}
+          publish_dir: ./dist
+

@@ -1,0 +1,14 @@
+.profile__description {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  grid-column: span 2;
+}
+
+@media (max-width: 680px) {
+  .profile__description {
+    text-align: center;
+    font-size: 14px;
+    margin-left: -28px;
+  }
+}

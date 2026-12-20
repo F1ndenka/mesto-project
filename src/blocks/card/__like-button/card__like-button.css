@@ -1,0 +1,9 @@
+.card__like-button {
+  display: block;
+  width: 22px;
+  fill: none;
+}
+
+.card__like-button[aria-pressed=true] {
+  fill: black;
+}

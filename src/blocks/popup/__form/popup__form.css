@@ -1,0 +1,10 @@
+.popup__form {
+  margin-top: 48px;
+  font-size: 14px;
+}
+
+@media (max-width: 568px) {
+  .popup__form {
+    font-size: 12px;
+  }
+}

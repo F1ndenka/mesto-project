@@ -1,0 +1,15 @@
+.popup__button {
+  width: 100%;
+  background: black;
+  color: white;
+  height: 50px;
+  border-radius: 2px;
+  font-size: 18px;
+  margin-top: 21px;
+}
+
+@media (max-width: 568px) {
+  .popup__button {
+    font-size: 14px;
+  }
+}

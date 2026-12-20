@@ -1,0 +1,4 @@
+.content__status:not(:empty) {
+  margin-bottom: 20px;
+  font-size: 15px;
+}

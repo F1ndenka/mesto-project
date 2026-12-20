@@ -1,0 +1,49 @@
+@import url('./_is-animated/popup_is-animated.css');
+@import url('./__label/popup__label.css');
+@import url('./__list-item/_type/popup__list-item_type_badge.css');
+@import url('./__title/popup__title.css');
+@import url('./__close/popup__close.css');
+@import url('./__form/popup__form.css');
+@import url('./__input/popup__input.css');
+@import url('./__input/_invalid/popup__input_invalid.css');
+@import url('./__error/popup__error.css');
+@import url('./__form-error/popup__form-error.css');
+@import url('./__button/popup__button.css');
+@import url('./__button/_disabled/popup__button_disabled.css');
+@import url('./__image/popup__image.css');
+@import url('./__caption/popup__caption.css');
+@import url('./__info/popup__info.css');
+@import url('./__list/popup__list.css');
+@import url('./__info-item/popup__info-item.css');
+@import url('./__info-term/popup__info-term.css');
+@import url('./__list-item/popup__list-item.css');
+@import url('./__info-description/popup__info-description.css');
+@import url('./__text/popup__text.css');
+
+.popup {
+  width: min(430px, calc(100% - 38px));
+  padding: 34px 36px;
+  border: 0;
+  border-radius: 10px;
+  overflow: visible;
+  max-width: none;
+  max-height: none;
+}
+
+.popup::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+@media (max-width: 568px) {
+  .popup:not(.popup_type_image) {
+    width: min(430px, 100% - 40px);
+    padding: 25px 20px;
+  }
+}
+
+@media (max-height: 500px) {
+  .popup:not(.popup_type_image) {
+    max-height: 92vh;
+    overflow: auto;
+  }
+}

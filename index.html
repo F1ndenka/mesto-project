@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="./src/images/like-active.svg" type="image/svg+xml">
+  <title>Mesto Russia</title>
+  <link rel="stylesheet" href="./src/pages/index.css">
+  <script type="module" src="./src/scripts/index.js"></script>
+</head>
+<body class="page">
+  <div class="page__content">
+    <header class="header page__section">
+      <img class="header__logo" src="./src/images/logo.svg" alt="Mesto Russia">
+    </header>
+    <main class="content">
+      <section class="profile page__section" aria-label="Профиль">
+        <button class="profile__avatar" type="button" aria-label="Обновить аватар">
+          <img class="profile__image" alt="Аватар">
+        </button>
+        <div class="profile__info">
+          <h1 class="profile__title"></h1>
+          <button class="profile__edit-button" type="button" aria-label="Редактировать профиль"></button>
+          <p class="profile__description"></p>
+        </div>
+        <button class="profile__add-button" type="button" aria-label="Добавить место"></button>
+      </section>
+      <p class="content__status" role="status">Загрузка…</p>
+      <section class="places page__section" aria-label="Места">
+        <ul class="places__list"></ul>
+      </section>
+    </main>
+    <footer class="footer page__section">
+      <p class="footer__copyright">© 2026 Mesto Russia</p>
+    </footer>
+  </div>
+
+  <dialog class="popup popup_is-animated popup_type_edit" aria-label="Редактировать профиль">
+    <button class="popup__close" type="button" aria-label="Закрыть"></button>
+    <h2 class="popup__title">Редактировать профиль</h2>
+    <form class="popup__form" name="edit" novalidate>
+      <label class="popup__label">
+        <input class="popup__input popup__input_type_name" name="name"
+          aria-label="Имя" placeholder="Имя"
+          required minlength="2" maxlength="40" pattern="[a-zA-Zа-яА-ЯёЁ \-]+"
+          aria-describedby="name-error">
+        <span class="popup__error" id="name-error" aria-live="polite"></span>
+      </label>
+      <label class="popup__label">
+        <input class="popup__input popup__input_type_description" name="description"
+          aria-label="Занятие" placeholder="Занятие"
+          required minlength="2" maxlength="200"
+          aria-describedby="description-error">
+        <span class="popup__error" id="description-error" aria-live="polite"></span>
+      </label>
+      <button class="popup__button popup__button_disabled" type="submit" disabled>Сохранить</button>
+      <span class="popup__form-error" role="alert"></span>
+    </form>
+  </dialog>
+
+  <dialog class="popup popup_is-animated popup_type_edit-avatar" aria-label="Обновить аватар">
+    <button class="popup__close" type="button" aria-label="Закрыть"></button>
+    <h2 class="popup__title">Обновить аватар</h2>
+    <form class="popup__form" name="avatar" novalidate>
+      <label class="popup__label">
+        <input class="popup__input popup__input_type_avatar" name="avatar"
+          aria-label="Ссылка на аватар" placeholder="Ссылка на аватар"
+          required type="url" pattern="https?://.+"
+          aria-describedby="avatar-error">
+        <span class="popup__error" id="avatar-error" aria-live="polite"></span>
+      </label>
+      <button class="popup__button popup__button_disabled" type="submit" disabled>Сохранить</button>
+      <span class="popup__form-error" role="alert"></span>
+    </form>
+  </dialog>
+
+  <dialog class="popup popup_is-animated popup_type_new-card" aria-label="Новое место">
+    <button class="popup__close" type="button" aria-label="Закрыть"></button>
+    <h2 class="popup__title">Новое место</h2>
+    <form class="popup__form" name="newCard" novalidate>
+      <label class="popup__label">
+        <input class="popup__input popup__input_type_card-name" name="title"
+          aria-label="Название" placeholder="Название"
+          required minlength="2" maxlength="30" pattern="[a-zA-Zа-яА-ЯёЁ \-]+"
+          aria-describedby="title-error">
+        <span class="popup__error" id="title-error" aria-live="polite"></span>
+      </label>
+      <label class="popup__label">
+        <input class="popup__input popup__input_type_url" name="url"
+          aria-label="Ссылка на картинку" placeholder="Ссылка на картинку"
+          required type="url" pattern="https?://.+"
+          aria-describedby="url-error">
+        <span class="popup__error" id="url-error" aria-live="polite"></span>
+      </label>
+      <button class="popup__button popup__button_disabled" type="submit" disabled>Создать</button>
+      <span class="popup__form-error" role="alert"></span>
+    </form>
+  </dialog>
+
+  <dialog class="popup popup_is-animated popup_type_image" aria-label="Фотография">
+    <button class="popup__close" aria-label="Закрыть"></button>
+    <figure><img class="popup__image" alt=""><figcaption class="popup__caption"></figcaption></figure>
+  </dialog>
+  <dialog class="popup popup_is-animated popup_type_info" aria-labelledby="info-title">
+    <button class="popup__close" aria-label="Закрыть"></button>
+    <h2 class="popup__title" id="info-title">Информация о карточке</h2>
+    <dl class="popup__info"></dl>
+    <h3 class="popup__text"></h3>
+    <ul class="popup__list" aria-label="Поставили лайк"></ul>
+  </dialog>
+  <template id="popup-info-definition-template">
+    <div class="popup__info-item">
+      <dt class="popup__info-term"></dt>
+      <dd class="popup__info-description"></dd>
+    </div>
+  </template>
+  <template id="popup-info-user-preview-template">
+    <li class="popup__list-item popup__list-item_type_badge"></li>
+  </template>
+  <template id="card-template">
+    <li class="places__item card">
+      <button class="card__open"><img class="card__image" alt=""></button>
+      <div class="card__control">
+        <button class="card__control-button card__control-button_type_info" aria-label="Информация о карточке">i</button>
+        <button class="card__control-button card__control-button_type_delete" aria-label="Удалить карточку">
+          <svg viewBox="0 0 20 22" aria-hidden="true"><path fill="currentColor" d="M1 3h6V1h6v2h6v2H1zm2 4h14l-1 14H4z"/></svg>
+        </button>
+      </div>
+      <div class="card__description">
+        <h2 class="card__title"></h2>
+        <div class="card__likes">
+          <button class="card__like-button" aria-label="Нравится" aria-pressed="false">
+            <svg viewBox="0 0 24 22" aria-hidden="true"><path stroke="currentColor" stroke-width="1.7" d="M12 20 3 11C-3 4 6-3 12 4 18-3 27 4 21 11Z"/></svg>
+          </button>
+          <span class="card__like-count"></span>
+        </div>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

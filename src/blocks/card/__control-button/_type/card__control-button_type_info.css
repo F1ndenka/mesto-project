@@ -1,0 +1,6 @@
+.card__control-button_type_info {
+  border-radius: 50%;
+  color: #333;
+  background: white;
+  font: bold italic 14px Georgia, serif;
+}

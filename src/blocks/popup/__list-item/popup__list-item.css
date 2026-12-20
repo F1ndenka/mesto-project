@@ -1,0 +1,7 @@
+.popup__list-item {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  justify-self: start;
+  max-width: 100%;
+}

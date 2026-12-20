@@ -1,0 +1,17 @@
+@import url('./__logo/header__logo.css');
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 120px;
+  border-bottom: 1px solid #545454b3;
+}
+
+@media (max-width: 680px) {
+  .header {
+    margin: 0 -19px;
+    min-height: 85px;
+    padding: 0 27px;
+  }
+}

@@ -1,0 +1,12 @@
+@import url('./__section/page__section.css');
+@import url('./__content/page__content.css');
+.page {
+  min-height: 100vh;
+  font: 18px/1.22 Inter, Arial, sans-serif;
+  color: white;
+  background: #000;
+}
+
+.page:has(dialog[open]) {
+  overflow: hidden;
+}
